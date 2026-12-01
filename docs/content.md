@@ -36,7 +36,6 @@ Link: https://www.itssettld.com/ (no GitHub link — private repo)
 | Order | Project | One-line problem | Card description | Tags | Live | Code |
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | StoryStitch | Story collages take too long to lay out by hand. | Pick up to 8 photos; StoryStitch proposes layouts, finds each photo's subject on the device, and crops so faces stay whole. Exports a post-ready 1080×1920 image. Your photos never leave your phone. | React · On-device ML · Cloudflare · Railway | https://storystitch.ashishnag.com | https://github.com/ashishnag124/storystitch |
-| 2 | Basketball Tracker | Following one college team means hopping between apps. | One page for any college basketball team: schedule, roster, stats, and live game view, with your team remembered on return visits. | Next.js · Live data · Railway | https://basketballhome.ashishnag.com | https://github.com/ashishnag124/basketballhome |
 | 3 | Flights Overhead | "What plane is that?" | A live map of every aircraft within 25 nautical miles, with flight details on tap. Built in a day as a data-visualization experiment. | Leaflet · ADS-B · Express | https://casablancaflights.ashishnag.com | https://github.com/ashishnag124/casablancaflights |
 | 4 | AutoMontage | A camera roll full of good moments, and no time to edit them. | Pick your clips and get one short video back: a title, music, a caption for each moment, and an end card. The video is made on your iPhone, and your photos and videos never leave it. No account, no sign-in. | iOS · WebCodecs · On-device · Cloudflare | https://automontage.ashishnag.com | none — private repo |
 | 5 | Hordeline | A one-lane horde shooter you play with one thumb. | Steer a growing squad down one lane, pick the gates that multiply your firepower, and fuse perks into new powers. Each pack ends with a megaboss. For iPhone and iPad, with no ads, purchases or accounts. | SwiftUI · SpriteKit · iCloud sync · Railway | App Store only | none — private repo |
@@ -49,7 +48,7 @@ App Store links: AutoMontage https://apps.apple.com/app/id6837156834 · Hordelin
 
 Card copy for rows 4–9 is drawn from each app's App Store listing or README. Problem lines for rows 4, 5, 7, 8 and 9 are new. [TODO: Ashish to approve the rows 4–9 problem lines]
 
-Screenshots: StoryStitch, Selective Sips, Settld, Basketball Tracker and Flights Overhead captured from the live sites. AutoMontage, Hordeline and Swarm Path use the raw captures behind their App Store screenshots; Picture Hunt and Sparkle Pairs use QA screenshots from their repos; The Unusual was captured from the live web app.
+Screenshots: StoryStitch, Selective Sips, Settld and Flights Overhead captured from the live sites. AutoMontage, Hordeline and Swarm Path use the raw captures behind their App Store screenshots; Picture Hunt and Sparkle Pairs use QA screenshots from their repos; The Unusual was captured from the live web app.
 
 ## Case study: StoryStitch (write first)
 
