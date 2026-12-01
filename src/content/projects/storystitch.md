@@ -6,6 +6,7 @@ summary: Pick up to 8 photos; StoryStitch proposes layouts, finds each photo's s
 tags: [React, On-device ML, Cloudflare, Railway]
 live: https://storystitch.ashishnag.com
 liveStatus: live
+appStore: https://apps.apple.com/app/id6831817943
 code: https://github.com/ashishnag124/storystitch
 screenshots:
   - src: ../../assets/projects/storystitch/editor-phone.png
