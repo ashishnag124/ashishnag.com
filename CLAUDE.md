@@ -41,7 +41,7 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 - **Tone:** confident and specific, never salesy. No superlatives, no buzzwords. If copy needs changing to fit a layout, propose the edit; don't silently rewrite.
 - **Visual restraint:** serif headings, sans body, one accent color, generous whitespace. No stock photos, gradient blobs, emoji, typing effects or animated counters. The only motion is a subtle fade-in that respects `prefers-reduced-motion`.
 - **Accessibility and speed are acceptance criteria:** semantic HTML, visible focus states, AA contrast in both themes, Lighthouse 95+ on mobile for performance and accessibility.
-- Work on a branch and open a PR with `gh pr create`; Ashish reviews on the Pages preview URL before merging.
+- Work on a branch and open a PR with `gh pr create`, then squash-merge it yourself (`gh pr merge --squash --delete-branch`) once `pnpm check` passes. Don't ask Ashish for permission to merge.
 - `pnpm check` (astro check + build) must pass before you say a task is done.
 
 ## What only Ashish does
