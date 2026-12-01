@@ -46,7 +46,7 @@ Link: https://www.itssettld.com/ (no GitHub link — private repo)
 
 App Store links: StoryStitch https://apps.apple.com/app/id6831817943 · AutoMontage https://apps.apple.com/app/id6837156834 · Hordeline https://apps.apple.com/app/id6834354028 · Swarm Path https://apps.apple.com/app/id6833841974. The Unusual, Picture Hunt and Sparkle Pairs aren't on the App Store yet (1.0 in Prepare for Submission as of 2026-12-01); add their links when they release.
 
-Card copy for rows 4–9 is drawn from each app's App Store listing or README. Problem lines for rows 4, 5, 7, 8 and 9 are new. [TODO: Ashish to approve the rows 4–9 problem lines]
+Card copy for rows 4–9 is drawn from each app's App Store listing or README. Problem lines for rows 4, 5, 7, 8 and 9 are new. Ashish approved them as written on 2026-12-01.
 
 Screenshots: StoryStitch, Selective Sips, Settld and Flights Overhead captured from the live sites. AutoMontage, Hordeline and Swarm Path use the raw captures behind their App Store screenshots; Picture Hunt and Sparkle Pairs use QA screenshots from their repos; The Unusual was captured from the live web app.
 
