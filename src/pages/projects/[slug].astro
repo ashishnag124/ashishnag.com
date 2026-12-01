@@ -25,9 +25,9 @@ const { Content } = await render(project);
         {data.tags.map((tag) => <li>{tag}</li>)}
       </ul>
       <ul class="links">
-        <li>
-          {data.liveStatus === 'live' ? <a href={data.live}>Live site</a> : <span class="soon">Coming soon</span>}
-        </li>
+        {data.live && data.liveStatus === 'live' && <li><a href={data.live}>Live site</a></li>}
+        {data.appStore && <li><a href={data.appStore}>App Store</a></li>}
+        {data.liveStatus === 'coming-soon' && <li><span class="soon">Coming soon</span></li>}
         {data.code && <li><a href={data.code}>Code on GitHub</a></li>}
       </ul>
     </header>
