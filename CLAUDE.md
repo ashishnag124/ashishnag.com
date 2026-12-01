@@ -12,7 +12,7 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 - Case studies are Markdown in `src/content/projects/` (Astro content collection with a zod schema).
 - Images through `astro:assets` (WebP/AVIF). Screenshots live in `src/assets/projects/<slug>/`.
 - Hosting: Cloudflare Pages, Git-connected to this repo (`ashishnag124/ashishnag.com`, public). Every branch gets a preview URL.
-- Analytics: Cloudflare Web Analytics snippet only. No cookies, no consent banner, no other trackers.
+- Analytics: Cloudflare Web Analytics snippet, plus an anonymous usage beacon in `Base.astro` to Ashish's own usage-tracker Worker (a random ID in `localStorage`). No cookies, no consent banner, no other trackers.
 - Cost target: $0.
 
 ## Site structure
