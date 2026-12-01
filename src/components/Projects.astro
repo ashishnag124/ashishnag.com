@@ -32,15 +32,25 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
                 </a>
               </li>
             )}
-            <li>
-              {data.liveStatus === 'live' ? (
+            {data.live && data.liveStatus === 'live' && (
+              <li>
                 <a href={data.live}>
                   Live site<span class="visually-hidden"> for {data.title}</span>
                 </a>
-              ) : (
+              </li>
+            )}
+            {data.appStore && (
+              <li>
+                <a href={data.appStore}>
+                  App Store<span class="visually-hidden">: {data.title}</span>
+                </a>
+              </li>
+            )}
+            {data.liveStatus === 'coming-soon' && (
+              <li>
                 <span class="soon">Coming soon</span>
-              )}
-            </li>
+              </li>
+            )}
             {data.code && (
               <li>
                 <a href={data.code}>

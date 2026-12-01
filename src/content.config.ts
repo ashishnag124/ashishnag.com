@@ -10,9 +10,11 @@ const projects = defineCollection({
     problem: z.string(),
     summary: z.string(),
     tags: z.array(z.string()),
-    live: z.url(),
+    // Optional for iOS-only apps, which link to the App Store instead.
+    live: z.url().optional(),
     // "coming-soon" renders a placeholder instead of a dead link until the URL resolves.
     liveStatus: z.enum(['live', 'coming-soon']),
+    appStore: z.url().optional(),
     code: z.url().optional(),
     // The first screenshot is the card thumbnail; the case study shows them all.
     screenshots: z
