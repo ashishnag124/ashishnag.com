@@ -7,7 +7,7 @@ Source of truth for all text on the site. `[TODO: …]` marks a fact only Ashish
 - Name: Ashish Nag
 - Positioning: Product leader who builds. I turn messy problems into shipped systems — at work, in my own company, and in products I build end to end.
 - Title line (no "Currently" label, removed 2026-12-11 at Ashish's request): Director of Product Management at Vida Health · San Francisco
-- Buttons: LinkedIn (https://www.linkedin.com/in/ashish-nag/) · Email (ashishnag94@gmail.com)
+- Buttons: LinkedIn (https://www.linkedin.com/in/ashish-nag/) · Email (hello@ashishnag.com)
 
 ## About
 
@@ -79,7 +79,7 @@ Privacy by design (no bot joins calls; content processed only when a user sends 
 
 ## Contact
 
-I can be reached at ashishnag94@gmail.com.
+I can be reached at hello@ashishnag.com.
 
 ## Meta
 

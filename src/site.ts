@@ -2,4 +2,4 @@
 export const LINKEDIN = 'https://www.linkedin.com/in/ashish-nag/';
 
 // Used by the hero button and the Contact section.
-export const EMAIL = 'ashishnag94@gmail.com';
+export const EMAIL = 'hello@ashishnag.com';
