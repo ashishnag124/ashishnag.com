@@ -38,7 +38,7 @@ The assistant answers only from `src/chat-knowledge.ts`. Its "Résumé" section 
 ### Selective Sips
 
 Founder & Advisor. Wine cellar consulting in California. I help private collectors build a cellar they love without overpaying: one WSET Level 3–certified advisor, value-first picks from the Old World and New, and no upsell. (Updated 2026-11-01 to match the redesigned selectivesips.com, which presents a single advisor rather than a team of three.)
-Link: https://selectivesips.com · Asset: Selective Sips logo, `src/assets/ventures/selectivesips-logo.svg`
+Link: https://selectivesips.com · Easter-egg button on the card: Pour a glass (while active: Drain the wine) · Asset: Selective Sips logo, `src/assets/ventures/selectivesips-logo.svg`
 
 ### Settld
 
