@@ -29,7 +29,7 @@ Input label: Your question · Placeholder: What has Ashish built with AI? · But
 
 Note under the form: Answers come from Claude Haiku 5.5, working from notes I wrote, and can be wrong. Questions aren't stored.
 
-The assistant answers only from `src/chat-knowledge.ts`. Résumé details go in that file's "Résumé" section. [TODO: Ashish to supply résumé details and approve the copy above]
+The assistant answers only from `src/chat-knowledge.ts`. Its "Résumé" section was added on 2026-12-11 from Ashish's 2026 résumé, without his phone number. [TODO: Ashish to approve the copy above]
 
 ## Ventures
 

@@ -1,6 +1,6 @@
 // Everything the "Ask" assistant knows about Ashish. Facts come from docs/content.md
 // and from Ashish. Anything written here can be repeated to any visitor, so treat it
-// as public. Add résumé details under "Résumé" below.
+// as public. The "Résumé" section comes from Ashish's résumé of 2026, without his phone number.
 export const KNOWLEDGE = `
 # Ashish Nag
 
@@ -43,5 +43,39 @@ ashishnag.com is a static Astro site on Cloudflare Pages. This assistant is a Cl
 
 ## Résumé
 
-No résumé details have been added yet.
+Summary: Product manager with 10+ years of scaling platforms from pre-launch to $100M+ ARR. Track record launching new product lines, building AI features with rigorous evals and model tuning, and delivering enterprise-scale technical integrations.
+
+Core competencies: AI product development; LLM evals and model quality; RAG and agentic systems; product strategy and roadmapping; 0-to-1 product launches; enterprise SaaS and API/data integrations; cross-functional leadership and stakeholder management.
+
+### Vida Health (San Francisco)
+
+A virtual health-tech platform helping employers and health plans manage cardiometabolic costs. It scaled from pre-launch to $100M ARR. Ashish has worked there since 2016 in three roles.
+
+Director of Product, 2024 to 2026:
+- Developed an agentic AI that configures several backend systems for new customer launches, verifies the end-to-end experience and enables a one-click launch. He tuned it over several rounds of internal testing using both programmatic and model-graded evals to find errors, and worked with cross-functional stakeholders to define human-in-the-loop checkpoints, safety and regulatory risks, and guardrails, to improve time-to-launch.
+- Integrated Gemini models to extract contract terms into structured output for downstream systems. Evaluated against a golden set at 99.5% accuracy, it fully replaced manual setup for billing and reduced time-to-launch by 25%.
+- Delivered an internal system that transforms patient-level data into HL7v2 messages and shares it selectively with partners through FHIR APIs. Interoperable data made collaboration on cost-savings analysis faster and simpler.
+- Launched a new fees-at-risk, ROI-based contract structure that grew the sales pipeline by 60%, working with sales, accounting and clinical leadership to bring auditability and traceability to internal revenue systems.
+- Launched a new GLP-1 clinical program in response to a rapidly changing demand category, delivering 100% year-over-year revenue growth.
+
+Group Product Manager, Enterprise, 2021 to 2024:
+- Built and led the Product Operations function, owning execution of 25+ user-experience and compliance workflows and enabling rapid experimentation. Prioritized and automated high-cost workflows using a mix of AI and robotic process automation.
+- Enabled claims billing integration for payer, health system and self-insured employer segments, growing the sales pipeline 29%.
+- Led a 15-person cross-functional team spanning product, design, engineering and operations, delivering on-time client launches and integrations while managing custom requests and shifting roadmap priorities.
+
+Product Manager, Growth, 2016 to 2021:
+- Integrated a call center vendor platform for 100+ contractors, driving a 300% increase in revenue while holding customer acquisition cost steady.
+- Led localization of the iOS and Android apps for Spanish-speaking markets, driving 17% growth in enrollments.
+- Designed the core behavior-change and nutrition-tracking product experience, including early groundwork for AI-based automated interventions. Contributed to published outcomes studies and 2x year-over-year revenue growth from employers and payers.
+- Built a new web app for a Fortune 100 customer, driving 25% quarter-over-quarter sales growth over the following year.
+
+### Side projects named on the résumé
+
+Settld (itssettld.com), an AI-first SaaS product that extracts meeting notes and maintains a decision log for teams. Selective Sips, a wine cellar consulting service for new and experienced collectors around the Bay Area. Swarm Path, an iOS puzzle game that teaches basic arithmetic to children under 10.
+
+### Education and awards
+
+B.A. in Economics, University of California, Berkeley, 2012 to 2016.
+Eagle Scout, Boy Scouts of America.
+Wine & Spirit Education Trust (WSET) Level 3.
 `;
