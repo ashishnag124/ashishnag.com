@@ -25,9 +25,9 @@ Heading: Ask
 
 AI integration is my specialty, so this site has an assistant built in. Ask it about my experience, ventures or projects.
 
-Panel title: Ask about Ashish · Model tag: Claude Haiku 5.5 · Input label (screen readers): Your question · Placeholder: Ask a question · Button: Ask
+A single large search bar ("Spotlight" design, chosen 2026-12-11); the answer appears as a card underneath. Input label (screen readers): Your question · Button: Ask
 
-Example questions shown before the first message: What has Ashish built with AI? · What did he do at Vida Health? · What is Launchpad?
+Example questions, shown under the bar and cycled through the placeholder: What has Ashish built with AI? · What did he do at Vida Health? · What is Launchpad?
 
 Note under the form: Answers come from Claude Haiku 5.5, working from notes I wrote, and can be wrong. Questions aren't stored.
 
