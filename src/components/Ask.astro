@@ -1,0 +1,154 @@
+<section id="ask" class="container section" aria-labelledby="ask-heading">
+  <h2 id="ask-heading">Ask</h2>
+  <p>
+    AI integration is my specialty, so this site has an assistant built in. Ask it about my
+    experience, ventures or projects.
+  </p>
+  <div class="log" id="ask-log" role="log" aria-label="Conversation"></div>
+  <form id="ask-form">
+    <label for="ask-input">Your question</label>
+    <div class="row">
+      <input
+        id="ask-input"
+        name="question"
+        type="text"
+        maxlength="500"
+        autocomplete="off"
+        required
+        placeholder="What has Ashish built with AI?"
+      />
+      <button type="submit">Ask</button>
+    </div>
+  </form>
+  <p class="note">
+    Answers come from Claude Haiku 5.5, working from notes I wrote, and can be wrong. Questions
+    aren't stored.
+  </p>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#ask-form')!;
+  const input = document.querySelector<HTMLInputElement>('#ask-input')!;
+  const button = form.querySelector('button')!;
+  const log = document.querySelector<HTMLElement>('#ask-log')!;
+  const messages: { role: 'user' | 'assistant'; content: string }[] = [];
+
+  function add(kind: 'user' | 'assistant' | 'error', text: string) {
+    const p = document.createElement('p');
+    p.className = kind;
+    p.textContent = text;
+    log.append(p);
+    return p;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const question = input.value.trim();
+    if (!question) return;
+    add('user', question);
+    messages.push({ role: 'user', content: question });
+    input.value = '';
+    button.disabled = true;
+    const pending = add('assistant', 'Thinking…');
+
+    let reply: string | undefined;
+    let error = 'The assistant is unavailable right now.';
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ messages }),
+      });
+      const data = await response.json();
+      reply = data.reply;
+      error = data.error ?? error;
+    } catch {}
+
+    if (reply) {
+      pending.textContent = reply;
+      messages.push({ role: 'assistant', content: reply });
+    } else {
+      // Drop the unanswered question so the next request still ends in one user turn.
+      messages.pop();
+      pending.className = 'error';
+      pending.textContent = error;
+    }
+    button.disabled = false;
+    input.focus();
+  });
+</script>
+
+<style>
+  .log,
+  form,
+  .note {
+    max-width: var(--measure);
+  }
+
+  .log :global(p) {
+    margin: 0 0 var(--space-2);
+    padding-left: var(--space-2);
+    border-left: 2px solid var(--rule);
+    white-space: pre-wrap;
+  }
+
+  .log :global(.user) {
+    border-left-color: var(--text);
+    font-weight: 500;
+  }
+
+  .log :global(.error) {
+    color: var(--muted);
+  }
+
+  label {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: var(--step--1);
+    font-weight: 500;
+  }
+
+  .row {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  input,
+  button {
+    min-height: 2.75rem;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--text);
+    border-radius: 2px;
+    font: inherit;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  button {
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .note {
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+</style>

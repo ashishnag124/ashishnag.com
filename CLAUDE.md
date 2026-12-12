@@ -13,11 +13,12 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 - Images through `astro:assets` (WebP/AVIF). Screenshots live in `src/assets/projects/<slug>/`.
 - Hosting: Cloudflare Pages, Git-connected to this repo (`ashishnag124/ashishnag.com`, public). Every branch gets a preview URL.
 - Analytics: Cloudflare Web Analytics snippet, plus an anonymous usage beacon in `Base.astro` to Ashish's own usage-tracker Worker (a random ID in `localStorage`). No cookies, no consent banner, no other trackers.
-- Cost target: $0.
+- One server endpoint: `functions/api/chat.ts`, a Cloudflare Pages Function behind the Ask section. It calls Claude Haiku 5.5 only, with the text in `src/chat-knowledge.ts`, and stops at $1 of spend per UTC day (tracked in the D1 binding `CHAT_DB`; the key is the `ANTHROPIC_API_KEY` secret). Don't change the model or the cap without asking. Local run: `pnpm build`, then the `chat` entry in `.claude/launch.json`.
+- Cost target: $0, apart from the Ask assistant's cap of $1 a day.
 
 ## Site structure
 
-- `/` — one page, five sections in this order: Hero, About, Ventures, Projects, Contact. Sticky header with four anchor links: About, Ventures, Projects, Contact.
+- `/` — one page, six sections in this order: Hero, About, Ask, Ventures, Projects, Contact. Sticky header with five anchor links: About, Ask, Ventures, Projects, Contact.
 - `/projects/<slug>` — one case study per project, template: Problem → Who it's for → Key decisions and trade-offs → What I built → Results or status → What's next. 300–500 words, 2–3 screenshots.
 - Out of scope for v1: blog, testimonials, skill bars, an on-page résumé, contact form.
 
@@ -39,6 +40,7 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 
 ## Rules
 
+- **The Ask assistant only knows `src/chat-knowledge.ts`.** Keep it in step with `docs/content.md` when site copy changes. Everything in it can be repeated to any visitor, so nothing private goes there.
 - **Never invent facts.** Titles, dates, metrics, employers, customers and traction come only from `docs/content.md` or from Ashish. A `[TODO: …]` placeholder stays visible in the build and is listed in your summary; don't paper over it with plausible text.
 - **Tone:** confident and specific, never salesy. No superlatives, no buzzwords. If copy needs changing to fit a layout, propose the edit; don't silently rewrite.
 - **Visual restraint:** serif headings, sans body, one accent color, generous whitespace. No stock photos, gradient blobs, emoji, typing effects or animated counters. The only motion is a subtle fade-in that respects `prefers-reduced-motion`.
@@ -52,7 +54,7 @@ You don't have, and shouldn't ask for, access to these. When a step needs one, s
 
 (GitHub is the exception: you can create branches, PRs and repo settings with `gh`.)
 
-- Cloudflare dashboard: creating the Pages project, adding the `ashishnag.com` zone, redirect rules, custom domains.
+- Cloudflare dashboard: the Pages project's secrets and bindings, creating the Pages project, adding the `ashishnag.com` zone, redirect rules, custom domains.
 - Squarespace: switching nameservers (the domain registration stays there).
 - Railway: deploying Basketball Tracker and Flights Overhead with their custom domains.
 - Supplying screenshots and portrait (drop them in `src/assets/`).
