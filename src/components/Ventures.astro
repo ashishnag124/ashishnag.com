@@ -3,25 +3,21 @@ import Screenshot from './Screenshot.astro';
 import selectiveSips from '../assets/ventures/selective-sips.png';
 import settld from '../assets/ventures/settld.png';
 import ssLogo from '../assets/ventures/selectivesips-logo.svg';
-import ssLogoReversed from '../assets/ventures/selectivesips-logo-reversed.svg';
 
 const thumb = { frame: 'desktop' as const, widths: [480, 720, 1040], sizes: '(min-width: 48rem) 34rem, 100vw' };
 ---
 
 <section id="ventures" class="container section" aria-labelledby="ventures-heading">
-  <h2 id="ventures-heading">Ventures</h2>
+  <h2 id="ventures-heading" data-reveal>Ventures</h2>
   <div class="cards">
-    <article class="card">
+    <article class="card" data-reveal>
       <Screenshot
         src={selectiveSips}
         alt="Selective Sips homepage: “Great taste, smart value.”, wine cellar consulting in California, with a portrait of Ashish Nag and the quote “I help you build a cellar you love — without overpaying for it.”"
         {...thumb}
       />
       <h3>
-        <picture>
-          <source srcset={ssLogoReversed.src} media="(prefers-color-scheme: dark)" />
-          <img class="logo" src={ssLogo.src} alt="Selective Sips" width="210" height="32" />
-        </picture>
+        <img class="logo" src={ssLogo.src} alt="Selective Sips" width="210" height="32" />
       </h3>
       <p class="role">Founder & Advisor</p>
       <p>
@@ -32,7 +28,7 @@ const thumb = { frame: 'desktop' as const, widths: [480, 720, 1040], sizes: '(mi
       <p class="link"><a href="https://selectivesips.com">selectivesips.com</a></p>
     </article>
 
-    <article class="card">
+    <article class="card" data-reveal>
       <Screenshot
         src={settld}
         alt="Settld homepage: “Your team’s decisions, kept straight by AI”, above a sample decision log entry flagged as a conflict with an earlier decision."

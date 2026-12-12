@@ -1,13 +1,23 @@
 <section id="ask" class="container section" aria-labelledby="ask-heading">
-  <h2 id="ask-heading">Ask</h2>
-  <p>
+  <h2 id="ask-heading" data-reveal>Ask</h2>
+  <p data-reveal>
     AI integration is my specialty, so this site has an assistant built in. Ask it about my
     experience, ventures or projects.
   </p>
-  <div class="log" id="ask-log" role="log" aria-label="Conversation"></div>
-  <form id="ask-form">
-    <label for="ask-input">Your question</label>
-    <div class="row">
+  <div class="panel" data-reveal>
+    <div class="bar">
+      <span class="name">Ask about Ashish</span>
+      <span class="model">Claude Haiku 5.5</span>
+    </div>
+    <div class="log" id="ask-log" role="log" aria-label="Conversation" tabindex="0">
+      <ul class="starters" id="ask-starters" aria-label="Example questions">
+        <li><button type="button">What has Ashish built with AI?</button></li>
+        <li><button type="button">What did he do at Vida Health?</button></li>
+        <li><button type="button">What is Launchpad?</button></li>
+      </ul>
+    </div>
+    <form id="ask-form">
+      <label class="visually-hidden" for="ask-input">Your question</label>
       <input
         id="ask-input"
         name="question"
@@ -15,12 +25,12 @@
         maxlength="500"
         autocomplete="off"
         required
-        placeholder="What has Ashish built with AI?"
+        placeholder="Ask a question"
       />
       <button type="submit">Ask</button>
-    </div>
-  </form>
-  <p class="note">
+    </form>
+  </div>
+  <p class="note" data-reveal>
     Answers come from Claude Haiku 5.5, working from notes I wrote, and can be wrong. Questions
     aren't stored.
   </p>
@@ -29,22 +39,33 @@
 <script>
   const form = document.querySelector<HTMLFormElement>('#ask-form')!;
   const input = document.querySelector<HTMLInputElement>('#ask-input')!;
-  const button = form.querySelector('button')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const log = document.querySelector<HTMLElement>('#ask-log')!;
   const messages: { role: 'user' | 'assistant'; content: string }[] = [];
+
+  const starters = document.querySelector<HTMLElement>('#ask-starters')!;
 
   function add(kind: 'user' | 'assistant' | 'error', text: string) {
     const p = document.createElement('p');
     p.className = kind;
     p.textContent = text;
     log.append(p);
+    log.scrollTop = log.scrollHeight;
     return p;
   }
+
+  // The example questions fill the box and send; they go away once a conversation starts.
+  starters.addEventListener('click', (event) => {
+    if (!(event.target instanceof HTMLButtonElement)) return;
+    input.value = event.target.textContent ?? '';
+    form.requestSubmit();
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const question = input.value.trim();
     if (!question) return;
+    starters.remove();
     add('user', question);
     messages.push({ role: 'user', content: question });
     input.value = '';
@@ -73,75 +94,144 @@
       pending.className = 'error';
       pending.textContent = error;
     }
+    log.scrollTop = log.scrollHeight;
     button.disabled = false;
     input.focus();
   });
 </script>
 
 <style>
-  .log,
-  form,
-  .note {
-    max-width: var(--measure);
+  .panel {
+    display: flex;
+    flex-direction: column;
+    max-width: 44rem;
+    margin-top: var(--space-3);
+    border: 1px solid var(--text);
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+  }
+
+  .bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+
+  .model {
+    font-size: var(--step--1);
+    opacity: 0.8;
+  }
+
+  .log {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    height: 20rem;
+    padding: var(--space-2);
+    overflow-y: auto;
   }
 
   .log :global(p) {
-    margin: 0 0 var(--space-2);
-    padding-left: var(--space-2);
-    border-left: 2px solid var(--rule);
+    max-width: 85%;
+    margin: 0;
+    padding: 0.6em 0.9em;
+    border-radius: 12px;
+    font-size: var(--step--1);
+    line-height: 1.5;
     white-space: pre-wrap;
   }
 
   .log :global(.user) {
-    border-left-color: var(--text);
-    font-weight: 500;
+    align-self: flex-end;
+    border-bottom-right-radius: 2px;
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .log :global(.assistant),
+  .log :global(.error) {
+    align-self: flex-start;
+    border-bottom-left-radius: 2px;
+    background: #f1eee7;
   }
 
   .log :global(.error) {
     color: var(--muted);
   }
 
-  label {
-    display: block;
-    margin-bottom: var(--space-1);
-    font-size: var(--step--1);
-    font-weight: 500;
-  }
-
-  .row {
+  .starters {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-1);
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  input,
-  button {
-    min-height: 2.75rem;
-    padding: 0 var(--space-2);
-    border: 1px solid var(--text);
-    border-radius: 2px;
+  .starters button {
+    padding: 0.45em 0.9em;
+    border: 1px solid var(--accent);
+    border-radius: 99px;
+    background: none;
+    color: var(--accent);
     font: inherit;
-  }
-
-  input {
-    flex: 1;
-    min-width: 0;
-    background: var(--bg);
-    color: var(--text);
-  }
-
-  input::placeholder {
-    color: var(--muted);
-    opacity: 1;
-  }
-
-  button {
-    background: var(--text);
-    color: var(--bg);
+    font-size: var(--step--1);
     font-weight: 500;
     cursor: pointer;
   }
 
-  button:disabled {
+  .starters button:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  form {
+    display: flex;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-top: 1px solid var(--rule);
+  }
+
+  form input,
+  form button {
+    min-height: 2.75rem;
+    padding: 0 var(--space-2);
+    border-radius: 4px;
+    font: inherit;
+  }
+
+  form input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--rule);
+    background: #fff;
+    color: var(--text);
+  }
+
+  form input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  form button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  form button:disabled {
     opacity: 0.6;
     cursor: default;
   }

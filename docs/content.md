@@ -25,7 +25,9 @@ Heading: Ask
 
 AI integration is my specialty, so this site has an assistant built in. Ask it about my experience, ventures or projects.
 
-Input label: Your question · Placeholder: What has Ashish built with AI? · Button: Ask
+Panel title: Ask about Ashish · Model tag: Claude Haiku 5.5 · Input label (screen readers): Your question · Placeholder: Ask a question · Button: Ask
+
+Example questions shown before the first message: What has Ashish built with AI? · What did he do at Vida Health? · What is Launchpad?
 
 Note under the form: Answers come from Claude Haiku 5.5, working from notes I wrote, and can be wrong. Questions aren't stored.
 
@@ -36,7 +38,7 @@ The assistant answers only from `src/chat-knowledge.ts`. Its "Résumé" section 
 ### Selective Sips
 
 Founder & Advisor. Wine cellar consulting in California. I help private collectors build a cellar they love without overpaying: one WSET Level 3–certified advisor, value-first picks from the Old World and New, and no upsell. (Updated 2026-11-01 to match the redesigned selectivesips.com, which presents a single advisor rather than a team of three.)
-Link: https://selectivesips.com · Asset: Selective Sips logo, `src/assets/ventures/selectivesips-logo.svg` (reversed version for dark mode)
+Link: https://selectivesips.com · Asset: Selective Sips logo, `src/assets/ventures/selectivesips-logo.svg`
 
 ### Settld
 
