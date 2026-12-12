@@ -1,7 +1,14 @@
-// "Pour a glass": slowly fills the viewport with red wine. The surface is a row of springs that
-// slosh when the device tilts (phones) or the pointer moves (laptops). Loaded only on request.
+// "Pour a glass": a bottle tips in at the top of the page and glugs red wine until the viewport is
+// full, in about ten seconds. The poured wine is droplets under gravity; the pool's surface is a row
+// of springs that slosh when the device tilts (phones) or the pointer moves (laptops).
+// Hand-written on purpose: particle-fluid libraries (LiquidFun builds) cost 100 KB or more and need
+// thousands of particles to fill a screen. Loaded only on request.
 
-const FILL_SECONDS = 24;
+const FILL_SECONDS = 9.5;
+const GLUG_SECONDS = 0.5; // one glug: wine comes out for the first part, air goes in for the rest
+const GLUG_OPEN = 0.62;
+const BOTTLE_ANGLE = (-30 * Math.PI) / 180; // neck down and to the left
+const WINE = 'rgb(158, 24, 56)';
 const DRAIN_SECONDS = 1.6;
 const TENSION = 0.02; // pull of each column back to the level surface
 const DAMPING = 0.02;
@@ -37,6 +44,12 @@ export function pourWine({ tilt, onDrained }: { tilt: boolean; onDrained: () => 
   let frame = 0;
   let pending = 0;
   const bubbles: { x: number; y: number; r: number; v: number }[] = [];
+  const drops: { x: number; y: number; vx: number; vy: number; r: number; splash: boolean }[] = [];
+  let elapsed = 0;
+  let bottleIn = 0; // 0 = out of view, 1 = tipped and pouring
+  let bottleLength = 0;
+  let mouthX = 0;
+  let mouthY = 0;
 
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -45,6 +58,9 @@ export function pourWine({ tilt, onDrained }: { tilt: boolean; onDrained: () => 
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bottleLength = Math.max(190, Math.min(360, width * 0.5));
+    mouthX = width * 0.6;
+    mouthY = bottleLength * 0.66; // low enough that the whole tipped bottle is on screen
     count = Math.min(160, Math.max(24, Math.round(width / 8)));
     step = width / (count - 1);
     offset = new Float32Array(count);
@@ -76,19 +92,71 @@ export function pourWine({ tilt, onDrained }: { tilt: boolean; onDrained: () => 
     }
   }
 
+  // The bottle, drawn with its mouth at the origin and its body along +x, then tipped into place.
+  function drawBottle() {
+    if (bottleIn <= 0) return;
+    const ease = bottleIn * bottleIn * (3 - 2 * bottleIn);
+    const L = bottleLength;
+    const neck = L * 0.055;
+    const body = L * 0.14;
+    const glug = elapsed % GLUG_SECONDS;
+    ctx.save();
+    ctx.translate(mouthX + (1 - ease) * L * 0.5, mouthY - (1 - ease) * L);
+    ctx.rotate(BOTTLE_ANGLE - (1 - ease) * 1.1 + (ease === 1 ? Math.sin((glug / GLUG_SECONDS) * Math.PI * 2) * 0.02 : 0));
+
+    const outline = () => {
+      ctx.beginPath();
+      ctx.moveTo(0, -neck);
+      ctx.lineTo(L * 0.3, -neck);
+      ctx.bezierCurveTo(L * 0.38, -neck, L * 0.4, -body, L * 0.48, -body);
+      ctx.lineTo(L * 0.97, -body);
+      ctx.quadraticCurveTo(L, -body, L, -body * 0.8);
+      ctx.lineTo(L, body * 0.8);
+      ctx.quadraticCurveTo(L, body, L * 0.97, body);
+      ctx.lineTo(L * 0.48, body);
+      ctx.bezierCurveTo(L * 0.4, body, L * 0.38, neck, L * 0.3, neck);
+      ctx.lineTo(0, neck);
+      ctx.closePath();
+    };
+    outline();
+    ctx.fillStyle = 'rgb(46, 74, 56)'; // green glass
+    ctx.fill();
+
+    // Wine inside, an air bubble travelling up the neck on each glug, then the label and foil.
+    ctx.save();
+    outline();
+    ctx.clip();
+    ctx.fillStyle = 'rgb(70, 14, 34)';
+    ctx.fillRect(0, -body * 0.2, L, body * 1.3);
+    const air = ((elapsed + GLUG_SECONDS * (1 - GLUG_OPEN)) % GLUG_SECONDS) / GLUG_SECONDS;
+    ctx.fillStyle = 'rgb(120, 150, 128)';
+    ctx.beginPath();
+    ctx.arc(air * L * 0.7, 0, L * 0.02 * (1 + air * 1.5), 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = 'rgb(240, 232, 214)';
+    ctx.fillRect(L * 0.56, -body, L * 0.3, body * 2);
+    ctx.fillStyle = 'rgb(123, 30, 43)';
+    ctx.fillRect(L * 0.62, -body * 0.35, L * 0.18, body * 0.7);
+    ctx.fillRect(0, -neck * 1.15, L * 0.11, neck * 2.3);
+    ctx.restore();
+  }
+
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    if (level <= 0) return;
+    drawBottle();
+    if (level <= 0 && !drops.length) return;
     const fill = ctx.createLinearGradient(0, height * (1 - level), 0, height);
     fill.addColorStop(0, 'rgb(158, 24, 56)');
     fill.addColorStop(1, 'rgb(96, 10, 34)');
 
-    // The stream from the top of the page while the glass is being poured.
-    const streamX = width * 0.72;
-    if (!draining && level < 1) {
-      ctx.fillStyle = 'rgb(158, 24, 56)';
-      const wobble = Math.sin(last / 90) * 1.5;
-      ctx.fillRect(streamX - 5 + wobble, 0, 10, surfaceY(Math.round(streamX / step)) + 6);
+    // Falling wine: each drop is stretched along its direction of travel so a burst reads as a stream.
+    ctx.fillStyle = WINE;
+    for (const d of drops) {
+      const fall = Math.hypot(d.vx, d.vy);
+      ctx.beginPath();
+      ctx.ellipse(d.x, d.y, d.r, d.r * (1 + fall / 500), Math.atan2(d.vy, d.vx) - Math.PI / 2, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     ctx.beginPath();
@@ -117,16 +185,43 @@ export function pourWine({ tilt, onDrained }: { tilt: boolean; onDrained: () => 
   function tick(now: number) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
+    elapsed += dt;
+    const pouring = !draining && level < 1;
+    bottleIn = Math.max(0, Math.min(1, bottleIn + (pouring ? dt : -dt) / 0.45));
     if (draining) level -= dt / DRAIN_SECONDS;
-    else if (level < 1) level = Math.min(1, level + dt / FILL_SECONDS);
     if (draining && level <= 0) return cleanup();
 
-    if (!draining && level < 1) {
-      // The falling stream keeps the surface rippling where it lands.
-      poke(width * 0.72, 1.2 + Math.random() * 1.6);
-      if (Math.random() < 0.4) {
-        bubbles.push({ x: width * 0.72 + (Math.random() - 0.5) * 60, y: height, r: 1.5 + Math.random() * 3, v: 40 + Math.random() * 60 });
+    // Glugging: wine leaves in pulses, and the level rises with what has been poured.
+    const phase = (elapsed % GLUG_SECONDS) / GLUG_SECONDS;
+    const pulse = pouring && bottleIn === 1 && phase < GLUG_OPEN ? Math.sin((Math.PI * phase) / GLUG_OPEN) : 0;
+    if (pulse > 0) {
+      level = Math.min(1, level + ((dt / FILL_SECONDS) * pulse) / (GLUG_OPEN * (2 / Math.PI)));
+      for (let n = 110 * pulse * dt + Math.random(); n >= 1; n--) {
+        const speed = 180 + Math.random() * 140;
+        drops.push({
+          x: mouthX + (Math.random() - 0.5) * 6,
+          y: mouthY + (Math.random() - 0.5) * 6,
+          vx: -Math.cos(BOTTLE_ANGLE) * speed,
+          vy: -Math.sin(BOTTLE_ANGLE) * speed,
+          r: bottleLength * (0.018 + Math.random() * 0.022) * (0.6 + pulse * 0.6),
+          splash: false,
+        });
       }
+    }
+    for (let i = drops.length - 1; i >= 0; i--) {
+      const d = drops[i]!;
+      d.vy += 2200 * dt;
+      d.vx += slope * 900 * dt;
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      const column = Math.max(0, Math.min(count - 1, Math.round(d.x / step)));
+      if (d.y < surfaceY(column) && d.y < height + 20) continue;
+      drops.splice(i, 1);
+      if (d.splash || draining) continue;
+      // Landing: dent the surface, send a bubble down and sometimes throw a small splash back up.
+      poke(d.x, Math.min(6, d.r * d.vy * 0.0012));
+      if (Math.random() < 0.5) bubbles.push({ x: d.x + (Math.random() - 0.5) * 50, y: Math.min(height, surfaceY(column) + 30 + Math.random() * 120), r: 1.5 + Math.random() * 3, v: 40 + Math.random() * 60 });
+      if (Math.random() < 0.35 && level > 0.02) drops.push({ x: d.x, y: surfaceY(column) - 2, vx: (Math.random() - 0.5) * 320, vy: -(160 + Math.random() * 260), r: 1.5 + Math.random() * 2.5, splash: true });
     }
     // Fixed 60-per-second physics steps, so the slosh is the same speed on every display.
     for (pending += dt; pending >= 1 / 60; pending -= 1 / 60) physics();
