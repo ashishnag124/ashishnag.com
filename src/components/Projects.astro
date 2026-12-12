@@ -6,11 +6,11 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 ---
 
 <section id="projects" class="container section" aria-labelledby="projects-heading">
-  <h2 id="projects-heading">Projects</h2>
+  <h2 id="projects-heading" data-reveal>Projects</h2>
   <div class="list">
     {
       projects.map(({ id, data, body }) => (
-        <article class:list={['project', { 'has-thumb': data.screenshots }]}>
+        <article class:list={['project', { 'has-thumb': data.screenshots }]} data-reveal>
           {data.screenshots && (
             <div class="thumb">
               <Screenshot {...data.screenshots[0]} widths={[180, 360, 540]} sizes="180px" />

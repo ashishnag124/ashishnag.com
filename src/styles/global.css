@@ -1,6 +1,6 @@
-/* Design tokens. Contrast ratios are against --bg in the same theme. */
+/* Design tokens. The site is light mode only. Contrast ratios are against --bg. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --bg: #fafaf7;
   --text: #1a1a1a; /* 16.6:1 */
@@ -33,17 +33,6 @@
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --page-max: 72rem;
   --header-height: 4rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #151413;
-    --text: #ece9e3; /* 15.2:1 */
-    --muted: #a5a19a; /* 7.2:1 */
-    --accent: #e3959a; /* 7.9:1 */
-    --rule: #34312d;
-    --frame: #3d3a36;
-  }
 }
 
 *,
@@ -152,4 +141,19 @@ img {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Content fades and rises into place as it scrolls into view. Base.astro adds .js to <html>
+   and .in to each [data-reveal] element; without JavaScript or with reduced motion, nothing is hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal]:not(.in) {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
 }

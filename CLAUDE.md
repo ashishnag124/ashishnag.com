@@ -8,7 +8,7 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 
 ## Stack
 
-- Astro, static output, no client framework. Plain CSS with design tokens on `:root` (light + dark via `prefers-color-scheme`).
+- Astro, static output, no client framework. Plain CSS with design tokens on `:root`. Light mode only (decided 2026-12-11); don't add a dark theme.
 - Case studies are Markdown in `src/content/projects/` (Astro content collection with a zod schema).
 - Images through `astro:assets` (WebP/AVIF). Screenshots live in `src/assets/projects/<slug>/`.
 - Hosting: Cloudflare Pages, Git-connected to this repo (`ashishnag124/ashishnag.com`, public). Every branch gets a preview URL.
@@ -43,8 +43,8 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 - **The Ask assistant only knows `src/chat-knowledge.ts`.** Keep it in step with `docs/content.md` when site copy changes. Everything in it can be repeated to any visitor, so nothing private goes there.
 - **Never invent facts.** Titles, dates, metrics, employers, customers and traction come only from `docs/content.md` or from Ashish. A `[TODO: …]` placeholder stays visible in the build and is listed in your summary; don't paper over it with plausible text.
 - **Tone:** confident and specific, never salesy. No superlatives, no buzzwords. If copy needs changing to fit a layout, propose the edit; don't silently rewrite.
-- **Visual restraint:** serif headings, sans body, one accent color, generous whitespace. No stock photos, gradient blobs, emoji, typing effects or animated counters. The only motion is a subtle fade-in that respects `prefers-reduced-motion`.
-- **Accessibility and speed are acceptance criteria:** semantic HTML, visible focus states, AA contrast in both themes, Lighthouse 95+ on mobile for performance and accessibility.
+- **Visual restraint:** serif headings, sans body, one accent color, generous whitespace. No stock photos, gradient blobs, emoji, typing effects or animated counters. The only motion is content fading and rising into place as it scrolls into view (`data-reveal`, set up in `Base.astro` and `global.css`); it is off under `prefers-reduced-motion` and nothing is hidden without JavaScript. The hero leads with a large portrait (`src/assets/headshot-large.jpg`).
+- **Accessibility and speed are acceptance criteria:** semantic HTML, visible focus states, AA contrast, Lighthouse 95+ on mobile for performance and accessibility.
 - Work on a branch and open a PR with `gh pr create`, then squash-merge it yourself (`gh pr merge --squash --delete-branch`) once `pnpm check` passes. Don't ask Ashish for permission to merge.
 - `pnpm check` (astro check + build) must pass before you say a task is done.
 
