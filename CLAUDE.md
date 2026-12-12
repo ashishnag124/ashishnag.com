@@ -27,11 +27,13 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 | --- | --- | --- | --- |
 | Selective Sips | Ventures | https://selectivesips.com | none |
 | Settld | Ventures | https://www.itssettld.com/ | none — private repo, never link GitHub |
-| StoryStitch (flagship) | Projects, first | https://storystitch.ashishnag.com | https://github.com/ashishnag124/storystitch |
-| Flights Overhead | Projects | https://casablancaflights.ashishnag.com | https://github.com/ashishnag124/casablancaflights |
+| Launchpad | Projects, first | https://launchpa.dev | none — private repo |
+| Acceptance Optimizer | Projects, second | https://acceptance-optimizer.launchpa.dev | https://github.com/ashishnag124/acceptance-optimizer |
+| StoryStitch | Projects, third | https://storystitch.ashishnag.com | https://github.com/ashishnag124/storystitch |
 
 - AudioBooth is a fork Ashish didn't write. Never list it.
 - Basketball Tracker was removed from the site on 2026-12-01. Don't list it.
+- Flights Overhead, The Unusual, Picture Hunt and Sparkle Pairs were removed from the site on 2026-12-11. Don't list them.
 - A project whose live URL doesn't resolve yet shows a "Coming soon" state instead of a dead link. Don't remove the card.
 - LinkedIn: https://www.linkedin.com/in/ashish-nag/
 
