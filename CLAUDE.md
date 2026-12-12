@@ -37,6 +37,7 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 - Flights Overhead, The Unusual, Picture Hunt and Sparkle Pairs were removed from the site on 2026-12-11. Don't list them.
 - A project whose live URL doesn't resolve yet shows a "Coming soon" state instead of a dead link. Don't remove the card.
 - LinkedIn: https://www.linkedin.com/in/ashish-nag/
+- Public email: hello@ashishnag.com. Cloudflare Email Routing forwards it to Ashish's Gmail (rule "hello to Gmail", set up 2026-12-11). Never put the Gmail address on the site.
 
 ## Rules
 

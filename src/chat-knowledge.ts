@@ -7,7 +7,7 @@ export const KNOWLEDGE = `
 Product leader who builds. He turns messy problems into shipped systems: at work, in his own company, and in products he builds end to end.
 
 Director of Product Management at Vida Health, in San Francisco.
-Contact: ashishnag94@gmail.com. LinkedIn: https://www.linkedin.com/in/ashish-nag/
+Contact: hello@ashishnag.com. LinkedIn: https://www.linkedin.com/in/ashish-nag/
 
 ## About
 
