@@ -13,7 +13,7 @@ Personal site for Ashish Nag: a writing-led portfolio that shows a product leade
 - Images through `astro:assets` (WebP/AVIF). Screenshots live in `src/assets/projects/<slug>/`.
 - Hosting: Cloudflare Pages, Git-connected to this repo (`ashishnag124/ashishnag.com`, public). Every branch gets a preview URL.
 - Analytics: Cloudflare Web Analytics snippet, plus an anonymous usage beacon in `Base.astro` to Ashish's own usage-tracker Worker (a random ID in `localStorage`). No cookies, no consent banner, no other trackers.
-- One server endpoint: `functions/api/chat.ts`, a Cloudflare Pages Function behind the Ask section. It calls Claude Haiku 5.5 only, with the text in `src/chat-knowledge.ts`, and stops at $1 of spend per UTC day (tracked in the D1 binding `CHAT_DB`; the key is the `ANTHROPIC_API_KEY` secret). Don't change the model or the cap without asking. Local run: `pnpm build`, then the `chat` entry in `.claude/launch.json`.
+- One server endpoint: `functions/api/chat.ts`, a Cloudflare Pages Function behind the Ask section. It calls Claude Haiku 5.5 only, with the text in `src/chat-knowledge.ts`, and stops at $1 of spend per UTC day (tracked in the D1 binding `CHAT_DB`; the key is the `ANTHROPIC_API_KEY` secret). Don't change the model or the cap without asking. Local run: `pnpm build`, then `npx wrangler@4 pages dev dist --d1 CHAT_DB` (key in a git-ignored `.dev.vars`).
 - Cost target: $0, apart from the Ask assistant's cap of $1 a day.
 
 ## Site structure
