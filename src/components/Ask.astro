@@ -1,21 +1,14 @@
+---
+const examples = ['What has Ashish built with AI?', 'What did he do at Vida Health?', 'What is Launchpad?'];
+---
+
 <section id="ask" class="container section" aria-labelledby="ask-heading">
   <h2 id="ask-heading" data-reveal>Ask</h2>
   <p data-reveal>
     AI integration is my specialty, so this site has an assistant built in. Ask it about my
     experience, ventures or projects.
   </p>
-  <div class="panel" data-reveal>
-    <div class="bar">
-      <span class="name">Ask about Ashish</span>
-      <span class="model">Claude Haiku 5.5</span>
-    </div>
-    <div class="log" id="ask-log" role="log" aria-label="Conversation" tabindex="0">
-      <ul class="starters" id="ask-starters" aria-label="Example questions">
-        <li><button type="button">What has Ashish built with AI?</button></li>
-        <li><button type="button">What did he do at Vida Health?</button></li>
-        <li><button type="button">What is Launchpad?</button></li>
-      </ul>
-    </div>
+  <div class="ask" data-reveal>
     <form id="ask-form">
       <label class="visually-hidden" for="ask-input">Your question</label>
       <input
@@ -25,10 +18,14 @@
         maxlength="500"
         autocomplete="off"
         required
-        placeholder="Ask a question"
+        placeholder={examples[0]}
       />
       <button type="submit">Ask</button>
     </form>
+    <ul class="examples" id="ask-examples" aria-label="Example questions">
+      {examples.map((example) => <li><button type="button">{example}</button></li>)}
+    </ul>
+    <div class="log" id="ask-log" role="log" aria-label="Answer"></div>
   </div>
   <p class="note" data-reveal>
     Answers come from Claude Haiku 5.5, working from notes I wrote, and can be wrong. Questions
@@ -39,38 +36,44 @@
 <script>
   const form = document.querySelector<HTMLFormElement>('#ask-form')!;
   const input = document.querySelector<HTMLInputElement>('#ask-input')!;
-  const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const button = form.querySelector('button')!;
   const log = document.querySelector<HTMLElement>('#ask-log')!;
+  const examples = document.querySelector<HTMLElement>('#ask-examples')!;
   const messages: { role: 'user' | 'assistant'; content: string }[] = [];
 
-  const starters = document.querySelector<HTMLElement>('#ask-starters')!;
-
-  function add(kind: 'user' | 'assistant' | 'error', text: string) {
+  function add(kind: string, text: string) {
     const p = document.createElement('p');
     p.className = kind;
     p.textContent = text;
     log.append(p);
-    log.scrollTop = log.scrollHeight;
     return p;
   }
 
-  // The example questions fill the box and send; they go away once a conversation starts.
-  starters.addEventListener('click', (event) => {
-    if (!(event.target instanceof HTMLButtonElement)) return;
+  // An example question fills the bar and sends.
+  examples.addEventListener('click', (event) => {
+    if (!(event.target instanceof HTMLButtonElement) || button.disabled) return;
     input.value = event.target.textContent ?? '';
     form.requestSubmit();
   });
+
+  // The placeholder cycles through the example questions.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const texts = [...examples.querySelectorAll('button')].map((b) => b.textContent ?? '');
+    let i = 0;
+    setInterval(() => (input.placeholder = texts[++i % texts.length]!), 2600);
+  }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const question = input.value.trim();
     if (!question) return;
-    starters.remove();
-    add('user', question);
+    // The page shows the latest question and answer; earlier turns are still sent as context.
+    log.replaceChildren();
+    add('question', question);
     messages.push({ role: 'user', content: question });
     input.value = '';
     button.disabled = true;
-    const pending = add('assistant', 'Thinking…');
+    const answer = add('answer pending', '');
 
     let reply: string | undefined;
     let error = 'The assistant is unavailable right now.';
@@ -86,147 +89,75 @@
     } catch {}
 
     if (reply) {
-      pending.textContent = reply;
+      answer.className = 'answer';
+      answer.textContent = reply;
       messages.push({ role: 'assistant', content: reply });
     } else {
       // Drop the unanswered question so the next request still ends in one user turn.
       messages.pop();
-      pending.className = 'error';
-      pending.textContent = error;
+      answer.className = 'answer error';
+      answer.textContent = error;
     }
-    log.scrollTop = log.scrollHeight;
     button.disabled = false;
-    input.focus();
   });
 </script>
 
 <style>
-  .panel {
-    display: flex;
-    flex-direction: column;
+  .ask {
     max-width: 44rem;
     margin-top: var(--space-3);
-    border: 1px solid var(--text);
-    border-radius: 6px;
-    background: #fff;
-    overflow: hidden;
-  }
-
-  .bar {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-2);
-    background: var(--text);
-    color: var(--bg);
-  }
-
-  .name {
-    font-family: var(--font-serif);
-    font-weight: 600;
-  }
-
-  .model {
-    font-size: var(--step--1);
-    opacity: 0.8;
-  }
-
-  .log {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    height: 20rem;
-    padding: var(--space-2);
-    overflow-y: auto;
-  }
-
-  .log :global(p) {
-    max-width: 85%;
-    margin: 0;
-    padding: 0.6em 0.9em;
-    border-radius: 12px;
-    font-size: var(--step--1);
-    line-height: 1.5;
-    white-space: pre-wrap;
-  }
-
-  .log :global(.user) {
-    align-self: flex-end;
-    border-bottom-right-radius: 2px;
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .log :global(.assistant),
-  .log :global(.error) {
-    align-self: flex-start;
-    border-bottom-left-radius: 2px;
-    background: #f1eee7;
-  }
-
-  .log :global(.error) {
-    color: var(--muted);
-  }
-
-  .starters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    margin: auto 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .starters button {
-    padding: 0.45em 0.9em;
-    border: 1px solid var(--accent);
-    border-radius: 99px;
-    background: none;
-    color: var(--accent);
-    font: inherit;
-    font-size: var(--step--1);
-    font-weight: 500;
-    cursor: pointer;
-  }
-
-  .starters button:hover {
-    background: var(--accent);
-    color: #fff;
   }
 
   form {
     display: flex;
+    align-items: center;
     gap: var(--space-1);
-    padding: var(--space-1);
-    border-top: 1px solid var(--rule);
+    padding: 0.5rem 0.5rem 0.5rem 1.4rem;
+    border: 2px solid var(--text);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 6px 6px 0 var(--accent);
+    font-size: var(--step-1);
   }
 
-  form input,
-  form button {
+  /* On phones the bar uses body-size text so a whole example question fits. */
+  @media (max-width: 30rem) {
+    form {
+      padding-left: 1rem;
+      font-size: var(--step-0);
+    }
+  }
+
+  form:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
     min-height: 2.75rem;
-    padding: 0 var(--space-2);
-    border-radius: 4px;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--text);
     font: inherit;
   }
 
-  form input {
-    flex: 1;
-    min-width: 0;
-    border: 1px solid var(--rule);
-    background: #fff;
-    color: var(--text);
-  }
-
-  form input::placeholder {
+  input::placeholder {
     color: var(--muted);
     opacity: 1;
   }
 
   form button {
-    border: 1px solid var(--accent);
-    background: var(--accent);
-    color: #fff;
+    min-height: 2.75rem;
+    padding: 0 1.1em;
+    border: 0;
+    border-radius: 10px;
+    background: var(--text);
+    color: var(--bg);
+    font: inherit;
+    font-size: var(--step-0);
     font-weight: 600;
     cursor: pointer;
   }
@@ -236,8 +167,91 @@
     cursor: default;
   }
 
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .examples button {
+    padding: 0.35em 0.8em;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+
+  .examples button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .log :global(p) {
+    max-width: none;
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  .log :global(.question) {
+    margin: var(--space-3) 0 var(--space-1);
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .log :global(.answer) {
+    padding: var(--space-3);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    background: #fff;
+    font-family: var(--font-serif);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .log :global(.error) {
+    color: var(--muted);
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+  }
+
+  .log :global(.pending)::after {
+    content: '● ● ●';
+    font-size: 0.6em;
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .log :global(.pending)::after {
+      animation: pulse 1s ease-in-out infinite;
+    }
+
+    .log :global(.answer) {
+      animation: land 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.2;
+    }
+  }
+
+  @keyframes land {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
   .note {
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
     color: var(--muted);
     font-size: var(--step--1);
   }
