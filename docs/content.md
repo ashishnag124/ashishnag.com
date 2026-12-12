@@ -19,6 +19,18 @@ I also build software myself. Using modern AI tooling, I take ideas from brief t
 
 > Note: consider "10 years in product management" in place of "10 years as a product manager" to match the Director title. Ashish to decide.
 
+## Ask
+
+Heading: Ask
+
+AI integration is my specialty, so this site has an assistant built in. Ask it about my experience, ventures or projects.
+
+Input label: Your question · Placeholder: What has Ashish built with AI? · Button: Ask
+
+Note under the form: Answers come from Claude Haiku 5.5, working from notes I wrote, and can be wrong. Questions aren't stored.
+
+The assistant answers only from `src/chat-knowledge.ts`. Its "Résumé" section was added on 2026-12-11 from Ashish's 2026 résumé, without his phone number. [TODO: Ashish to approve the copy above]
+
 ## Ventures
 
 ### Selective Sips
