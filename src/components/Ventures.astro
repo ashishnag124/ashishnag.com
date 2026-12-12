@@ -25,7 +25,10 @@ const thumb = { frame: 'desktop' as const, widths: [480, 720, 1040], sizes: '(mi
         without overpaying: one WSET Level 3–certified advisor, value-first picks from the Old World
         and New, and no upsell.
       </p>
-      <p class="link"><a href="https://selectivesips.com">selectivesips.com</a></p>
+      <p class="link">
+        <a href="https://selectivesips.com">selectivesips.com</a>
+        <button type="button" class="pour" id="pour-wine">Pour a glass</button>
+      </p>
     </article>
 
     <article class="card" data-reveal>
@@ -45,6 +48,24 @@ const thumb = { frame: 'desktop' as const, widths: [480, 720, 1040], sizes: '(mi
     </article>
   </div>
 </section>
+
+<script>
+  // Easter egg: fills the page with wine. The effect's code loads only when the button is used.
+  const pour = document.querySelector<HTMLButtonElement>('#pour-wine')!;
+  pour.addEventListener('click', async () => {
+    pour.disabled = true;
+    // iPhones only allow tilt readings after the visitor agrees, and only when asked from a tap.
+    const Orientation = window.DeviceOrientationEvent as
+      | (typeof DeviceOrientationEvent & { requestPermission?: () => Promise<string> })
+      | undefined;
+    let tilt = Boolean(Orientation) && matchMedia('(pointer: coarse)').matches;
+    if (tilt && Orientation?.requestPermission) {
+      tilt = (await Orientation.requestPermission().catch(() => 'denied')) === 'granted';
+    }
+    const { pourWine } = await import('../scripts/wine');
+    pourWine({ tilt, onDrained: () => (pour.disabled = false) });
+  });
+</script>
 
 <style>
   .cards {
@@ -83,7 +104,41 @@ const thumb = { frame: 'desktop' as const, widths: [480, 720, 1040], sizes: '(mi
   }
 
   .link {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-2);
     margin-top: auto;
     margin-bottom: 0;
+  }
+
+  .pour {
+    padding: 0.3em 0.9em;
+    border: 1px solid var(--accent);
+    border-radius: 99px;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .pour:hover:not(:disabled) {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .pour:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+
+  /* The effect is all motion, so it is not offered to visitors who ask for less of it. */
+  @media (prefers-reduced-motion: reduce) {
+    .pour {
+      display: none;
+    }
   }
 </style>
